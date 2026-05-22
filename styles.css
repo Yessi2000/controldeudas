@@ -1,0 +1,357 @@
+:root {
+    /* Fondo vibrante y moderno (Gradiente de Azul Real a Morado Profundo) */
+    --bg-gradient: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 50%, #7c3aed 100%);
+    
+    /* Contenedores estilo cristal (Glassmorphism) */
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --input-bg: #f8fafc;
+    
+    /* Textos */
+    --text-main: #0f172a;
+    --text-muted: #475569;
+    
+    /* Botones con degradados vivos */
+    --btn-primary-grad: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+    --btn-whatsapp-grad: linear-gradient(135deg, #22c55e 0%, #15803d 100%);
+    
+    /* Estados de Deuda */
+    --color-overdue: #ef4444;  /* Rojo */
+    --color-pending: #f59e0b;  /* Ámbar */
+    --color-paid: #10b981;     /* Verde */
+
+    --radius-pill: 50px;       /* Botones e inputs tipo cápsula */
+    --radius-card: 24px;       /* Esquinas redondeadas premium */
+    
+    /* Sombras para dar profundidad */
+    --premium-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    --button-shadow: 0 4px 15px rgba(37, 99, 235, 0.3);
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-gradient);
+    background-attachment: fixed;
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    padding-bottom: 120px; 
+}
+
+/* Contenedor principal de la aplicación */
+.app-container {
+    width: 100%;
+    max-width: 480px;
+    background: transparent;
+    min-height: 100vh;
+    padding: 25px 20px;
+    box-sizing: border-box;
+}
+
+/* Título Principal de la App (Blanco brillante y limpio) */
+.app-title {
+    text-align: center;
+    color: #ffffff !important;
+    font-size: 32px;
+    margin-top: 10px;
+    margin-bottom: 30px;
+    font-weight: 800;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    letter-spacing: -0.5px;
+}
+
+/* Títulos de las Secciones internas */
+.section-title {
+    color: #ffffff !important;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 700;
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Animación fluida al cambiar de pestaña */
+.tab-content {
+    display: none;
+    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tab-content.active {
+    display: block;
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Bloque del formulario de Registro */
+.form-card {
+    background: var(--card-bg);
+    padding: 28px 22px;
+    border-radius: var(--radius-card);
+    box-shadow: var(--premium-shadow);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.form-card h2 {
+    margin-top: 0;
+    margin-bottom: 24px;
+    color: var(--text-main);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    color: #334155;
+    padding-left: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Campos de texto e inputs estilo Cápsula */
+input, select {
+    width: 100%;
+    padding: 15px 20px;
+    border: 2px solid #e2e8f0;
+    border-radius: var(--radius-pill);
+    box-sizing: border-box;
+    font-size: 15px;
+    outline: none;
+    background: var(--input-bg);
+    color: var(--text-main);
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+input:focus, select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+    background: #ffffff;
+}
+
+input[readonly] {
+    background-color: #f1f5f9;
+    color: #64748b;
+    cursor: not-allowed;
+}
+
+/* Botones Premium con relieves y sombras */
+button {
+    width: 100%;
+    padding: 16px;
+    border: none;
+    border-radius: var(--radius-pill);
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.05);
+}
+
+button:active {
+    transform: translateY(1px) scale(0.98);
+}
+
+.btn-primary {
+    background: var(--btn-primary-grad);
+    color: #ffffff;
+    box-shadow: var(--button-shadow);
+}
+
+/* Tarjetas Flotantes de Saldos (Historial) */
+.debt-card {
+    background: var(--card-bg);
+    padding: 24px;
+    border-radius: var(--radius-card);
+    margin-bottom: 20px;
+    box-shadow: var(--premium-shadow);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    position: relative;
+}
+
+/* Líneas laterales gruesas según el estado */
+.status-overdue { border-left: 8px solid var(--color-overdue); }
+.status-pending { border-left: 8px solid var(--color-pending); }
+.status-paid { border-left: 8px solid var(--color-paid); }
+
+.debt-card h3 {
+    margin: 0 0 10px 0;
+    font-size: 20px;
+    text-transform: capitalize;
+}
+
+.debt-card p {
+    margin: 6px 0;
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+/* Etiquetas redondeadas de estado */
+.badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 900;
+    color: #ffffff;
+    margin-bottom: 12px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+}
+.badge-danger { background: var(--color-overdue); }
+.badge-warning { background: var(--color-pending); }
+.badge-success { background: var(--color-paid); }
+
+.balance { font-weight: 800; color: var(--color-overdue); }
+
+/* Controles de Abono dentro de la Tarjeta */
+.abono-section {
+    background: #f8fafc;
+    padding: 14px;
+    border-radius: 16px;
+    margin-top: 15px;
+    border: 1px solid #e2e8f0;
+}
+
+.abono-control {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.abono-control input {
+    padding: 10px 15px;
+    font-size: 14px;
+    border-radius: 12px; /* Redondeado sutil para sub-inputs */
+}
+
+.btn-abono {
+    width: auto;
+    padding: 10px 18px;
+    font-size: 13px;
+    background: #0f172a;
+    color: white;
+    border-radius: 12px;
+}
+
+/* Fila para botón de WhatsApp y Eliminar */
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-whatsapp {
+    background: var(--btn-whatsapp-grad);
+    color: #ffffff;
+    font-size: 14px;
+    padding: 12px;
+    box-shadow: 0 4px 12px rgba(34, 197, 94, 0.2);
+}
+
+.btn-delete {
+    background: #fee2e2;
+    color: #ef4444;
+    width: 48px;
+    padding: 0;
+    border-radius: var(--radius-pill);
+    font-size: 18px;
+}
+
+.btn-delete:hover {
+    background: #fca5a5;
+    color: #b91c1c;
+}
+
+/* Cuadrícula Catálogo de Productos */
+.grid-products {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.product-card {
+    background: var(--card-bg);
+    text-align: center;
+    padding: 25px 15px;
+    border-radius: var(--radius-card);
+    box-shadow: var(--premium-shadow);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.product-card h4 { 
+    margin: 12px 0 6px 0; 
+    font-size: 16px;
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.product-price { 
+    font-weight: 800; 
+    font-size: 18px;
+    color: #2563eb; 
+    margin: 0;
+}
+
+/* Menú de Navegación Inferior Flotante */
+.bottom-nav {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 40px);
+    max-width: 440px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-around;
+    padding: 10px 0;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    border-radius: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    z-index: 1000;
+}
+
+.nav-item {
+    background: none;
+    border: none;
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    cursor: pointer;
+    padding: 6px 15px;
+    width: auto;
+    transition: all 0.3s ease;
+}
+
+.nav-item.active {
+    color: #2563eb;
+    transform: translateY(-2px);
+    font-weight: 800;
+}
+
+.nav-icon {
+    font-size: 22px;
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control Deudas - Premium</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <h1 class="app-title">Control Deudas</h1>
+
+        <div id="tab-registro" class="tab-content active">
+            <div class="form-card">
+                <h2>Registrar Deuda</h2>
+                
+                <div class="form-group">
+                    <label for="clientName">Nombre del Cliente</label>
+                    <input type="text" id="clientName" placeholder="Ej. Juan Pérez">
+                </div>
+
+                <div class="form-group">
+                    <label for="whatsappNumber">WhatsApp (Ej: 5215512345678)</label>
+                    <input type="tel" id="whatsappNumber" placeholder="Código país + número">
+                </div>
+
+                <div class="form-group">
+                    <label for="productName">Seleccionar Producto</label>
+                    <select id="productName">
+                        <option value="">-- Selecciona un producto --</option>
+                        </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="totalAmount">Monto Total ($)</label>
+                    <input type="number" id="totalAmount" placeholder="Monto" readonly>
+                </div>
+
+                <div class="form-group">
+                    <label for="dueDate">Fecha de Vencimiento</label>
+                    <input type="date" id="dueDate">
+                </div>
+
+                <button id="btn-save" class="btn-primary">Registrar en Historial</button>
+            </div>
+        </div>
+
+        <div id="tab-historial" class="tab-content">
+            <h2 class="section-title">Historial de Saldos</h2>
+            <div id="debtsContainer">
+                </div>
+        </div>
+
+        <div id="tab-catalogo" class="tab-content">
+            <h2 class="section-title">Catálogo de Productos</h2>
+            <div class="grid-products" id="productsContainer">
+                </div>
+        </div>
+
+        <div class="bottom-nav">
+            <button class="nav-item active" data-tab="registro">
+                <span class="nav-icon">📝</span>
+                <span>Registrar</span>
+            </button>
+            <button class="nav-item" data-tab="historial">
+                <span class="nav-icon">📊</span>
+                <span>Saldos</span>
+            </button>
+            <button class="nav-item" data-tab="catalogo">
+                <span class="nav-icon">🛍️</span>
+                <span>Productos</span>
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
